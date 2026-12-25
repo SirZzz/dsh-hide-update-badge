@@ -1,0 +1,5 @@
+# dsh-hide-update-badge 组合包 patch：插入本插件的唯一条目。
+# 只影响浏览器半边的展示层；Host 半边的 apply 是空函数。
+- insert:
+    - id: hide-update-badge
+      name: 'dsh-hide-update-badge'

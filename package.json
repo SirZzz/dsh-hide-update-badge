@@ -1,0 +1,23 @@
+{
+  "name": "dsh-hide-update-badge",
+  "version": "1.0.0",
+  "description": "只隐藏 DSH 桌面端账号按钮右侧的「下载箭头 + 新版本」更新胶囊；更新检查、设置里的检查更新入口与下载安装流程全部保持原样。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "license": "MIT"
+}
