@@ -1,6 +1,6 @@
 {
   "name": "dsh-hide-update-badge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "只隐藏 DSH 桌面端账号按钮右侧的「下载箭头 + 新版本」更新胶囊；更新检查、设置里的检查更新入口与下载安装流程全部保持原样。",
   "type": "module",
   "main": "lib/index.js",
@@ -17,6 +17,17 @@
     "client": {
       "platform": "web",
       "inject": []
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.1 <=0.3.0-rc.5",
+      "profiles": ["desktop", "web"],
+      "dshReleases": {
+        "0.3.0-rc.1": "compatible",
+        "0.3.0-rc.2": "compatible",
+        "0.3.0-rc.3": "compatible",
+        "0.3.0-rc.4": "compatible",
+        "0.3.0-rc.5": "compatible"
+      }
     }
   },
   "license": "MIT"

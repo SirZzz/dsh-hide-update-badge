@@ -55,3 +55,6 @@ var CSS='button[class*="_indicator"]:not([data-phase]),span[class*="_badge"]{dis
 ```
 
 （`_badge` 同时被其他组件使用的话需再加约束；当前编译产物中更新圆点是 `sidebar.toggle.badge` 槽位唯一 `_badge` 使用者。）
+## 支持版本
+
+DSH 0.3.0-rc.1 至 0.3.0-rc.5 均支持（选择器依据 0.3.0-rc.1 编译产物的类名后缀，rc.1–rc.5 间未变化）。范围声明在 `package.json` 的 `dsh.compatibility.dsh`：`>=0.3.0-rc.1 <=0.3.0-rc.5`。
