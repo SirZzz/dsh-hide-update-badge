@@ -1,20 +1,20 @@
 # dsh-hide-update-badge
 
-Hide **only** the DSH desktop bottom-left update pill — the "⬇ New version" capsule next to the account button. Update checking stays on: the settings → Version & Updates entry, the download/install flow, and the small update dot on the sidebar toggle all stay untouched. Nothing is downloaded or installed silently.
+只隐藏 DSH 桌面端左下角账号按钮右侧的「下载箭头 + 新版本」更新胶囊。更新检查照旧运行：设置→版本与更新里的检查更新入口、下载与安装流程全部保持原样，不会静默下载或安装任何东西。
 
-## How it works
+## 工作原理
 
-A CSS-only client plugin. It injects one rule:
+纯展示层的客户端插件，注入一条样式规则：
 
 ```css
 button[class*="_indicator"]:not([data-phase]) { display: none !important; }
 ```
 
-The update pill and the connection-status button share the `_indicator` class suffix in compiled CSS modules, but the connection button always carries a `data-phase` attribute (and renders a `div` once recovered), so `:not([data-phase])` excludes it and matches only the update pill. The sidebar update dot (`_badge`) is deliberately left visible.
+编译产物里更新胶囊和断线重连按钮共用 `_indicator` 类名后缀，但重连按钮永远带 `data-phase` 属性（恢复态还是 `div`），所以 `:not([data-phase])` 精确排除它，只命中更新胶囊。侧栏展开按钮上的更新小圆点（`_badge`）按要求保留。
 
-## Install
+## 安装
 
-Add to the target machine's `~/.dsh/profiles/<profile>/package.json`:
+在目标机器的 `~/.dsh/profiles/<profile>/package.json` 里加依赖：
 
 ```json
 "dependencies": {
@@ -22,16 +22,14 @@ Add to the target machine's `~/.dsh/profiles/<profile>/package.json`:
 }
 ```
 
-and append `"dsh-hide-update-badge"` to `dsh.profile.bundles`, then restart the desktop app.
+再把 `"dsh-hide-update-badge"` 加进 `dsh.profile.bundles`，重启桌面端即可。
 
-## Supported versions
+## 支持版本
 
-DSH 0.3.0-rc.1 through 0.3.0-rc.5. Declared in `package.json` as `dsh.compatibility.dsh: ">=0.3.0-rc.1 <=0.3.0-rc.5"`; the plugin manager blocks installs outside this range.
+DSH 0.3.0-rc.1 至 0.3.0-rc.5 均支持。范围声明在 `package.json` 的 `dsh.compatibility.dsh`：`>=0.3.0-rc.1 <=0.3.0-rc.5`，插件管理器会拦下范围外的版本。
 
-## Uninstall / extend
+## 卸载与扩展
 
-Disable by adding a `disabled: true` row for `hide-update-badge` in your `cordis.patch.yml`. To also hide the sidebar update dot, extend the CSS in `client.js` (see README.zh.md, 「扩展」 section).
+卸载：在 `cordis.patch.yml` 加一行 `- id: hide-update-badge / name: dsh-hide-update-badge / disabled: true`，随时可再启用。
 
----
-
-中文说明见 [README.zh.md](README.zh.md)：只隐藏桌面端账号按钮右侧的「下载箭头 + 新版本」更新胶囊；更新检查、设置里的检查更新入口与下载安装流程全部保持原样。支持 DSH 0.3.0-rc.1 至 0.3.0-rc.5。
+扩展：想连侧栏更新小圆点一起隐藏，改 `client.js` 里的 `CSS` 常量即可（`link:` 安装改完刷新页面生效）。
